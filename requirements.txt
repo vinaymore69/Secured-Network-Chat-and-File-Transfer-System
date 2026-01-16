@@ -1,0 +1,64 @@
+# ============================================================
+# Secure LAN Master-Slave Encrypted Communication System
+# Core Dependencies
+# ============================================================
+
+# Web Framework
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+websockets==12.0
+aiofiles==23.2.1
+
+# Security & Cryptography
+cryptography==41.0.7
+pycryptodome==3.19.0
+PyJWT==2.8.0
+passlib==1.7.4
+bcrypt==4.1.1
+
+# Database
+sqlalchemy==2.0.23
+alembic==1.13.0
+aiosqlite==0.19.0
+
+# Network & Discovery
+netifaces==0.11.0
+scapy==2.5.0
+zeroconf==0.131.0
+
+# HTTPS/TLS
+pyopenssl==23.3.0
+certifi==2023.11.17
+
+# Validation & Parsing
+pydantic==2.5.0
+python-multipart==0.0.6
+
+# Monitoring & Logging
+python-json-logger==2.0.7
+colorlog==6.8.0
+
+# Utilities
+python-dotenv==1.0.0
+httpx==0.25.2
+asyncio==3.4.3
+aiohttp==3.9.1
+
+# Date/Time
+python-dateutil==2.8.2
+
+# Security Headers
+secure==0.3.0
+
+# Rate Limiting
+slowapi==0.1.9
+
+# Testing (for development)
+pytest==7.4.3
+pytest-asyncio==0.21.1
+pytest-cov==4.1.0
+
+# Code Quality
+black==23.12.0
+flake8==6.1.0
+mypy==1.7.1

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureLAN - Chat & File Sharing</title>
+    <link rel="stylesheet" href="../assets/css/hacker.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo"><span class="bracket">[</span>SECURELAN<span class="bracket">]</span></h1>
+                <div class="user-info">
+                    <span id="currentUser" class="username"></span>
+                    <button id="logoutBtn" class="btn-logout">LOGOUT</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h3 class="section-title">>_ USERS</h3>
+                    <div class="users-list" id="usersList">
+                        <div class="loading">Loading users...</div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3 class="section-title">>_ GROUPS</h3>
+                    <button id="createGroupBtn" class="btn-action">
+                        <span class="icon">+</span> NEW GROUP
+                    </button>
+                    <div class="groups-list" id="groupsList">
+                        <div class="loading">Loading groups...</div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3 class="section-title">>_ FILES</h3>
+                    <button id="uploadFileBtn" class="btn-action">
+                        <span class="icon">▲</span> UPLOAD
+                    </button>
+                    <div class="files-list" id="filesList">
+                        <div class="loading">Loading files...</div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Chat Area -->
+            <main class="chat-area">
+                <div class="chat-header">
+                    <h2 id="chatTitle">Select a user to chat</h2>
+                    <div class="chat-status" id="chatStatus"></div>
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+                    <div class="system-message">
+                        <span class="timestamp">SYSTEM</span>
+                        <span class="message-text">Welcome to SecureLAN. Select a contact to begin encrypted messaging.</span>
+                    </div>
+                </div>
+
+                <div class="chat-input-area">
+                    <input 
+                        type="text" 
+                        id="messageInput" 
+                        class="message-input" 
+                        placeholder="Type message and press Enter..." 
+                        disabled
+                    >
+                    <button id="sendBtn" class="btn-send" disabled>SEND</button>
+                </div>
+            </main>
+        </div>
+
+        <!-- Status Bar -->
+        <footer class="status-bar">
+            <span class="status-item">
+                <span class="status-indicator"></span>
+                <span id="connectionStatus">Connecting...</span>
+            </span>
+            <span class="status-item">
+                <span class="status-text">Encryption: AES-256-GCM</span>
+            </span>
+            <span class="status-item">
+                <span id="nodeInfo">User: <span id="footerUsername">...</span></span>
+            </span>
+        </footer>
+    </div>
+
+    <!-- File Upload Modal -->
+    <div id="uploadModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>>_ FILE UPLOAD</h3>
+                <button class="btn-close" onclick="closeUploadModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="file-drop-zone" id="dropZone">
+                    <div class="drop-text">
+                        <p>DRAG FILES HERE OR</p>
+                        <button class="btn-browse">BROWSE</button>
+                    </div>
+                    <input type="file" id="fileInput" class="file-input" style="display:none;">
+                </div>
+                <div class="file-preview" id="filePreview"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeUploadModal()">CANCEL</button>
+                <button class="btn btn-primary" id="uploadConfirmBtn">UPLOAD</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Toast -->
+    <div id="errorToast" class="toast error hidden"></div>
+    <div id="successToast" class="toast success hidden"></div>
+
+    <script src="../assets/js/encryption.js"></script>
+    <script src="../assets/js/dashboard.js"></script>
+</body>
+</html>

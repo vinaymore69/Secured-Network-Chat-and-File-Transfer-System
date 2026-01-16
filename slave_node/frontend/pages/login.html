@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure LAN - Login</title>
+    <link rel="stylesheet" href="../assets/css/hacker.css">
+</head>
+<body>
+    <div class="matrix-bg"></div>
+    
+    <div class="login-container">
+        <div class="terminal-window">
+            <div class="terminal-header">
+                <span class="terminal-title">[ SECURE_LAN_AUTHENTICATION_v1.0 ]</span>
+                <div class="terminal-controls">
+                    <span class="control-btn">_</span>
+                    <span class="control-btn">□</span>
+                    <span class="control-btn">×</span>
+                </div>
+            </div>
+            
+            <div class="terminal-body">
+                <div class="terminal-output">
+                    <p><span class="prompt">root@secure-lan:~$</span> <span class="typing-effect">Initializing secure connection...</span></p>
+                    <p><span class="success">[✓]</span> Encryption protocols loaded</p>
+                    <p><span class="success">[✓]</span> Certificate validation ready</p>
+                    <p><span class="success">[✓]</span> Subnet verified: 192.168.1.0/24</p>
+                    <p><span class="prompt">root@secure-lan:~$</span> <span class="typing-effect">Awaiting authentication...</span></p>
+                </div>
+                
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="username">
+                            <span class="label-icon">►</span> USERNAME
+                        </label>
+                        <input type="text" id="username" name="username" 
+                               placeholder="Enter username..." 
+                               autocomplete="off" 
+                               required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">
+                            <span class="label-icon">►</span> PASSWORD
+                        </label>
+                        <input type="password" id="password" name="password" 
+                               placeholder="Enter password..." 
+                               autocomplete="off" 
+                               required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="deviceId">
+                            <span class="label-icon">►</span> DEVICE ID
+                        </label>
+                        <input type="text" id="deviceId" name="deviceId" 
+                               placeholder="Auto-generated" 
+                               readonly>
+                    </div>
+                    
+                    <div class="form-group file-input-group">
+                        <label for="certificate">
+                            <span class="label-icon">►</span> CLIENT CERTIFICATE
+                        </label>
+                        <div class="file-input-wrapper">
+                            <input type="file" id="certificate" name="certificate" accept=".crt,.pem">
+                            <button type="button" class="file-select-btn" onclick="document.getElementById('certificate').click()">
+                                [ SELECT CERTIFICATE ]
+                            </button>
+                            <span class="file-name" id="certFileName">No file selected</span>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">
+                        <span class="btn-icon">►</span> AUTHENTICATE
+                    </button>
+                    
+                    <div class="status-message" id="statusMessage"></div>
+                </form>
+                
+                <div class="terminal-footer">
+                    <p class="footer-text">
+                        <span class="warning">[!]</span> LAN-ONLY ACCESS | AES-256-GCM ENCRYPTED
+                    </p>
+                    <p class="footer-text">
+                        <span class="info">[i]</span> Node: <span id="masterNode">192.168.1.1:8443</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="../assets/js/utils.js"></script>
+    <script src="../assets/js/encryption.js"></script>
+    <script src="../assets/js/login.js"></script>
+</body>
+</html>
